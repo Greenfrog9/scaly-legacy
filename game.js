@@ -228,7 +228,16 @@ function snakeImage(species, genes) {
     else if (has("hypo")) file = "corn-hypo.jpg";
     else if (has("charcoal")) file = "corn-charcoal.jpg";
     else if (has("lavender")) file = "corn-lavender.jpg";
-    else if (has("stripe") || has("motley")) file = "corn-stripe.jpg";
+    else if (has("motley")) file = "corn-motley.jpg";
+    else if (has("stripe")) file = "corn-stripe.jpg";
+    else if (has("sunkissed")) file = "corn-sunkissed.jpg";
+    else if (has("diffused")) file = "corn-diffused.jpg";
+    else if (has("blizzard")) file = "corn-blizzard.jpg";
+    else if (has("ghost")) file = "corn-ghost.jpg";
+    else if (has("butter")) file = "corn-butter.jpg";
+    else if (has("buf")) file = "corn-buf.jpg";
+    else if (has("amber")) file = "corn-amber.jpg";
+    else if (has("opal")) file = "corn-opal.jpg";
     else if (t.eye === "pink" || has("amel")) file = "corn-albino.jpg";
     else if (has("anery")) file = "corn-anery.jpg";
     else file = "corn-normal.jpg";
@@ -263,6 +272,11 @@ function snakeImage(species, genes) {
   } else if (body === "boa") {
     if (has("blood")) file = "boa-blood.jpg";
     else if (has("leopard") || has("leopard-super")) file = "boa-leopard.jpg";
+    else if (has("hypo")) file = "boa-hypo.jpg";
+    else if (has("motley")) file = "boa-motley.jpg";
+    else if (has("aztec")) file = "boa-aztec.jpg";
+    else if (has("arabesque")) file = "boa-arabesque.jpg";
+    else if (has("snow") || (has("albino") && has("anery"))) file = "boa-snow.jpg";
     else file = has("jungle") || has("jungle-super") ? "boa-jungle.jpg" : t.eye === "pink" ? "boa-albino.jpg" : has("anery") ? "boa-anery.jpg" : "boa-normal.jpg";
   }
   return "images/" + file;
