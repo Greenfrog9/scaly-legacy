@@ -166,6 +166,9 @@ function snakeImage(species, genes) {
     else if (has("candy")) file = "ball-candy.jpg";
     else if (has("ghi")) file = "ball-ghi.jpg";
     else if (has("cryptic")) file = "ball-cryptic.jpg";
+    else if (has("mojave-super")) file = "ball-super-mojave.jpg";
+    else if (has("pastel-super")) file = "ball-super-pastel.jpg";
+    else if (has("enchi-super")) file = "ball-super-enchi.jpg";
     else if (has("mojave-super") || has("lesser-super") || has("butter-super") || has("phantom-super") || has("bamboo-super") || t.eye === "blue") file = "ball-bel.jpg";
     else if (has("piebald")) file = "ball-piebald.jpg";
     else if (has("spider") || has("spider-super") || has("champagne") || has("woma") || has("spotnose")) file = "ball-spider.jpg";
@@ -190,7 +193,10 @@ function snakeImage(species, genes) {
     else if (has("arctic") || has("arctic-super")) file = "hognose-arctic.jpg";
     else if (western && (has("jaguar") || has("jaguar-super"))) file = "hognose-jaguar.jpg";
     else if (western && (has("toxic") || has("toxic-super"))) file = "hognose-toxic.jpg";
-    else if (western && (has("sable") || has("sable-super"))) file = "hognose-sable.jpg";
+    else if (western && has("sable-super")) file = "hognose-super-sable.jpg";
+    else if (western && has("sable")) file = "hognose-sable.jpg";
+    else if (western && has("jaguar-super")) file = "hognose-super-jaguar.jpg";
+    else if (western && has("jaguar")) file = "hognose-jaguar.jpg";
     else if (western && (has("pinkPastel") || has("pinkPastel-super"))) file = "hognose-pinkpastel.jpg";
     else if (western && (has("pistachio") || has("pistachio-super"))) file = "hognose-pistachio.jpg";
     else if (western && has("tiger")) file = "hognose-tiger.jpg";
