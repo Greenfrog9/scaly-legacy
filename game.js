@@ -164,6 +164,8 @@ function snakeImage(species, genes) {
     else if (has("calico")) file = "ball-calico.jpg";
     else if (has("acid")) file = "ball-acid.jpg";
     else if (has("candy")) file = "ball-candy.jpg";
+    else if (has("ghi")) file = "ball-ghi.jpg";
+    else if (has("cryptic")) file = "ball-cryptic.jpg";
     else if (has("mojave-super") || has("lesser-super") || has("butter-super") || has("phantom-super") || has("bamboo-super") || t.eye === "blue") file = "ball-bel.jpg";
     else if (has("piebald")) file = "ball-piebald.jpg";
     else if (has("spider") || has("spider-super") || has("champagne") || has("woma") || has("spotnose")) file = "ball-spider.jpg";
@@ -197,6 +199,7 @@ function snakeImage(species, genes) {
     else if (western && has("leucistic")) file = "hognose-leucistic.jpg";
     else if (western && has("granite")) file = "hognose-granite.jpg";
     else if (western && has("toffee")) file = "hognose-toffee.jpg";
+    else if (western && has("shadow")) file = "hognose-shadow.jpg";
     else if (western && has("caramel")) file = "hognose-caramel.jpg";
     else if (western && has("cinnamon")) file = "hognose-cinnamon.jpg";
     else if (western && has("mocha")) file = "hognose-mocha.jpg";
