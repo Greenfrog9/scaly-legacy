@@ -273,6 +273,8 @@ function snakeImage(species, genes) {
     if (has("blood")) file = "boa-blood.jpg";
     else if (has("leopard") || has("leopard-super")) file = "boa-leopard.jpg";
     else if (has("hypo")) file = "boa-hypo.jpg";
+    else if (has("sharpAlbino") || has("sharp-albino")) file = "boa-sharp-albino.jpg";
+    else if (has("sharpSnow") || has("sharp-snow")) file = "boa-sharp-snow.jpg";
     else if (has("motley")) file = "boa-motley.jpg";
     else if (has("aztec")) file = "boa-aztec.jpg";
     else if (has("arabesque")) file = "boa-arabesque.jpg";
