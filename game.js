@@ -154,6 +154,10 @@ function snakeImage(species, genes) {
     else if (has("cinnamon")) file = "ball-cinnamon.jpg";
     else if (has("yellowBelly")) file = "ball-yellowbelly.jpg";
     else if (has("woma")) file = "ball-woma.jpg";
+    else if (has("spotnose")) file = "ball-spotnose.jpg";
+    else if (has("geneticStripe")) file = "ball-geneticstripe.jpg";
+    else if (has("butter")) file = "ball-butter.jpg";
+    else if (has("chocolate")) file = "ball-chocolate.jpg";
     else if (has("mojave-super") || has("lesser-super") || has("butter-super") || has("phantom-super") || has("bamboo-super") || t.eye === "blue") file = "ball-bel.jpg";
     else if (has("piebald")) file = "ball-piebald.jpg";
     else if (has("spider") || has("spider-super") || has("champagne") || has("woma") || has("spotnose")) file = "ball-spider.jpg";
