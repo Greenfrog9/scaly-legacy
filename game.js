@@ -146,7 +146,10 @@ function snakeImage(species, genes) {
   const body = SPECIES[species].body;
   let file = "hognose-normal.jpg";
   if (body === "ball") {
-    if (has("mojave-super") || has("lesser-super") || has("butter-super") || has("phantom-super") || has("bamboo-super") || t.eye === "blue") file = "ball-bel.jpg";
+    if (has("mojave") || has("mojave-super")) file = "ball-mojave.jpg";
+    else if (has("fire")) file = "ball-fire.jpg";
+    else if (has("enchi")) file = "ball-enchi.jpg";
+    else if (has("mojave-super") || has("lesser-super") || has("butter-super") || has("phantom-super") || has("bamboo-super") || t.eye === "blue") file = "ball-bel.jpg";
     else if (has("piebald")) file = "ball-piebald.jpg";
     else if (has("spider") || has("spider-super") || has("champagne") || has("woma") || has("spotnose")) file = "ball-spider.jpg";
     else if (has("clown") || has("cryptic")) file = "ball-clown.jpg";
