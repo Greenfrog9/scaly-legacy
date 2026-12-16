@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Scaly Legacy — Pet Snake Breeder (v4.15)</title>
+  <title>Scaly Legacy — Pet Snake Breeder (v4.16)</title>
   <style>
     :root { --bg:#0f1419; --panel:#1a2332; --panel2:#243044; --accent:#3dd68c; --accent2:#f0b429; --danger:#f07178; --text:#e6edf3; --muted:#8b9cb3; --border:#2d3a4f; }
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -60,7 +60,7 @@
 </head>
 <body>
   <header>
-    <div class="logo">Scaly <span>Legacy</span> v4.15</div>
+    <div class="logo">Scaly <span>Legacy</span> v4.16</div>
     <div class="stats"><button onclick="openFeedback()">Feedback</button>
       <div>💰 <strong id="money">$0</strong></div>
       <div>🐍 <strong id="snakeCount">0</strong></div>
@@ -75,6 +75,11 @@
       <button class="primary" onclick="advanceSeason()">Next Season</button>
     </nav>
   </header>
+<div id="feedbackBanner" style="background:#1e3a2a; color:#8ee0b0; padding:.6rem 1rem; text-align:center; font-size:.9rem; border-bottom:1px solid var(--border);">
+  See a wrong snake photo or other problem? Tap <strong>Feedback</strong> and tell us. 
+  <button onclick="document.getElementById('feedbackBanner').style.display='none'" style="margin-left:.5rem; background:transparent; border:1px solid #8ee0b0; color:#8ee0b0; padding:.1rem .4rem; border-radius:4px; cursor:pointer;">Dismiss</button>
+</div>
+
   <main>
     <section id="view-home" class="panel hidden"></section>
     <section id="view-collection" class="panel">
@@ -150,7 +155,7 @@ function openFeedback() {
   overlay.innerHTML = `
     <div class="modal" style="max-width:420px">
       <h2>Feedback</h2>
-      <p>Message (required). Contact is optional.</p>
+      <p>Use this to report wrong snake photos, bugs, or suggestions. Message (required). Contact is optional.</p>
       <textarea id="fbMsg" rows="5" style="width:100%;margin:.5rem 0;background:#10161c;color:var(--text);border:1px solid var(--border);border-radius:6px;padding:.5rem" placeholder="What do you think?"></textarea>
       <input id="fbContact" type="text" placeholder="Optional contact (email, etc.)" style="width:100%;margin-bottom:.5rem;background:#10161c;color:var(--text);border:1px solid var(--border);border-radius:6px;padding:.5rem">
       <input id="fbHoneypot" type="text" style="display:none" tabindex="-1" autocomplete="off">
