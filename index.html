@@ -61,7 +61,7 @@
 <body>
   <header>
     <div class="logo">Scaly <span>Legacy</span> v4.13</div>
-    <div class="stats">
+    <div class="stats"><button onclick="openFeedback()">Feedback</button>
       <div>💰 <strong id="money">$0</strong></div>
       <div>🐍 <strong id="snakeCount">0</strong></div>
       <div>Season <strong id="season">1</strong></div>
@@ -136,5 +136,54 @@
   <div id="toastRoot"></div>
   <script src="genes.js"></script>
   <script src="game.js"></script>
+
+<script>
+// Analytics beacon (exclude test)
+if (!location.search.includes('test=1')) {
+  fetch('/api/analytics', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' }).catch(() => {});
+}
+
+// Feedback modal
+function openFeedback() {
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay';
+  overlay.innerHTML = `
+    <div class="modal" style="max-width:420px">
+      <h2>Feedback</h2>
+      <p>Message (required). Contact is optional.</p>
+      <textarea id="fbMsg" rows="5" style="width:100%;margin:.5rem 0;background:#10161c;color:var(--text);border:1px solid var(--border);border-radius:6px;padding:.5rem" placeholder="What do you think?"></textarea>
+      <input id="fbContact" type="text" placeholder="Optional contact (email, etc.)" style="width:100%;margin-bottom:.5rem;background:#10161c;color:var(--text);border:1px solid var(--border);border-radius:6px;padding:.5rem">
+      <input id="fbHoneypot" type="text" style="display:none" tabindex="-1" autocomplete="off">
+      <div class="actions">
+        <button onclick="this.closest('.modal-overlay').remove()">Cancel</button>
+        <button class="primary" onclick="submitFeedback()">Send</button>
+      </div>
+    </div>`;
+  document.body.appendChild(overlay);
+}
+async function submitFeedback() {
+  const msg = document.getElementById('fbMsg').value.trim();
+  const contact = document.getElementById('fbContact').value.trim();
+  const hp = document.getElementById('fbHoneypot').value;
+  if (!msg) { alert('Please enter a message'); return; }
+  try {
+    const r = await fetch('/api/feedback', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ message: msg, contact, website: hp })
+    });
+    const j = await r.json();
+    if (j.ok) {
+      document.querySelector('.modal-overlay').remove();
+      toast('Feedback sent — thank you!');
+    } else {
+      toast('Could not send feedback');
+    }
+  } catch {
+    toast('Could not send feedback');
+  }
+}
+</script>
+
 </body>
 </html>
