@@ -455,6 +455,7 @@ function showView(name) {
     if (el) el.classList.toggle("hidden", v !== name);
   });
   if (name === "shop") renderShop();
+  if (name === "finance") renderFinance();
   if (name === "collection") { renderCollection(); fillBreed(); }
   if (name === "genes") renderGeneIndex();
 }
@@ -641,7 +642,7 @@ function openClutch(id) {
   const cards = clutch.eggs.map((s, i) => s.opened
     ? `<div class="card reveal" id="egg-${i}">${snakeSVG(s.species, s.genes)}<div class="card-title">${s.pheno}</div><span class="badge ${s.sex}">${s.sex}</span><div class="price">${moneyFmt(s.value)}</div><div class="actions">${s.decided || `<button class="primary" onclick="keepHatch(${i})">Keep</button><button onclick="sellHatch(${i})">Sell</button>`}</div></div>`
     : `<div class="card" id="egg-${i}"><button class="egg" onclick="revealEgg(${i})">Egg ${i + 1}<br>Open</button></div>`).join("");
-  document.getElementById("modalRoot").innerHTML = `<div class="modal-overlay"><div class="modal wide"><h2>${clutch.species} clutch</h2><p>${clutch.sireName} × ${clutch.damName}. Open eggs individually or all at once.</p><div class="actions" style="margin-bottom:.6rem"><button onclick="openAllEggs()">Open all</button><button class="primary" onclick="keepAll()">Keep all opened</button><button onclick="sellAll()">Sell all opened</button></div><div class="grid">${cards}</div><div class="actions"><button onclick="closeModal();renderCollection();">Close</button></div></div></div>`;
+  document.getElementById("modalRoot").innerHTML = `<div class="modal-overlay"><div class="modal wide"><h2>${clutch.species} clutch</h2><p>${clutch.sireName} × ${clutch.damName}. Open eggs individually or all at once.</p><div class="actions" style="margin-bottom:.6rem"><button onclick="openAllEggs()">Open all</button><button onclick="keepAll()">Keep all opened</button><button onclick="sellAll()">Sell all opened</button></div><div class="grid">${cards}</div><div class="actions"><button onclick="closeModal();renderCollection();">Close</button></div></div></div>`;
 }
 function revealEgg(i) {
   const clutch = (state.clutches || []).find(c => c.id === window._openClutch);
@@ -697,6 +698,18 @@ function sellAll() {
   });
   if (clutch.eggs.every(e => e.decided)) state.clutches = state.clutches.filter(c => c.id !== clutch.id);
   updateHeader(); saveGame(false); openClutch(clutch.id);
+}
+
+function renderFinance() {
+  const totalValue = state.snakes.reduce((n, s) => n + (s.value || 0), 0);
+  const upkeep = state.snakes.length * 8;
+  const per = 8;
+  document.getElementById("financeContent").innerHTML = `
+    <div class="advice-box"><strong>Cash on hand:</strong> ${moneyFmt(state.money)}</div>
+    <div class="advice-box"><strong>Total snake value:</strong> ${moneyFmt(totalValue)} (${state.snakes.length} snakes)</div>
+    <div class="advice-box"><strong>Projected upkeep next season:</strong> ${moneyFmt(upkeep)} ($${per} per snake)</div>
+    <p class="fine">Upkeep is deducted automatically when you advance the season. Selling snakes before Next Season lowers the cost.</p>
+  `;
 }
 function advanceSeason() {
   state.season++;
