@@ -7,6 +7,13 @@ let state = { money: STARTING_CASH, season: 1, nextId: 1, snakes: [], shop: [], 
 function rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
 function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 function moneyFmt(n) { return "$" + Math.round(n).toLocaleString(); }
+function lifeStage(age) {
+  if (age <= 0) return "Hatchling";
+  if (age <= 2) return "Juvenile";
+  if (age <= 5) return "Adult";
+  return "Mature";
+}
+
 function toast(msg) {
   const root = document.getElementById("toastRoot");
   const el = document.createElement("div");
@@ -470,7 +477,7 @@ function cardHTML(s, mode) {
   return `<div class="card">
     <div class="visual-box">${snakeSVG(s.species, s.genes)}</div>
     <div class="card-title">${s.pheno}</div>
-    <div><span class="badge">${s.species}</span><span class="badge ${s.sex}">${s.sex}</span><span class="badge">Age ${s.age}</span>${badge}</div>
+    <div><span class="badge">${s.species}</span><span class="badge ${s.sex}">${s.sex}</span><span class="badge">${lifeStage(s.age)}</span>${badge}</div>
     <div class="gene-tag">${geneSummary(s)}</div>
     ${warn}
     <div class="price">${moneyFmt(mode === "shop" ? s.price : s.value)}</div>
