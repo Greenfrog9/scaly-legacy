@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Scaly Legacy — Pet Snake Breeder (v0.19)</title>
+  <title>Scaly Legacy — Pet Snake Breeder (v0.20)</title>
   <style>
     :root { --bg:#0f1419; --panel:#1a2332; --panel2:#243044; --accent:#3dd68c; --accent2:#f0b429; --danger:#f07178; --text:#e6edf3; --muted:#8b9cb3; --border:#2d3a4f; }
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -60,7 +60,7 @@
 </head>
 <body>
   <header>
-    <div class="logo">Scaly <span>Legacy</span> v0.19</div>
+    <div class="logo">Scaly <span>Legacy</span> v0.20</div>
     <div class="stats"><button onclick="openFeedback()">Feedback</button>
       <div>💰 <strong id="money">$0</strong></div>
       <div>🐍 <strong id="snakeCount">0</strong></div>
@@ -72,6 +72,7 @@
       <button onclick="showView('shop')">Shop</button>
       <button onclick="showView('genes')">Gene guide</button>
       <button onclick="showView('profile')">Profile</button>
+      <button onclick="showView('finance')">Finance</button>
       <button class="primary" onclick="advanceSeason()">Next Season</button>
     </nav>
   </header>
@@ -120,7 +121,12 @@
       <p><strong>Outcross</strong> means a pairing of unrelated snakes (no shared parents or founders). It is the opposite of inbreeding. Hatched snakes that are not inbred or line-bred show an Outcross badge.</p><p>A gene slot is the place a gene sits. Two names in one slot are versions of that gene: Albino and Candy share a slot, so pairing them is not a sure visual. Motley and Stripe share the corn pattern slot. Kahl albino and Sharp albino are different boa slots, so they can stack. Combo names like Snow are what those genes look like together, not extra genes.</p>
       <div id="geneIndex"></div>
     </section>
-    <section id="view-profile" class="panel hidden">
+    
+    <section id="view-finance" class="panel hidden">
+      <h2>Finance</h2>
+      <div id="financeContent"></div>
+    </section>
+<section id="view-profile" class="panel hidden">
       <h2>Profile</h2>
       <p>Save, a new colony, and the tutorial live here. The rack is the Collection page.</p>
       <div class="actions">
