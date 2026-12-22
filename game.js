@@ -501,7 +501,7 @@ function renderGeneIndex() {
   }).join("");
 }
 function fillSpeciesSelects() {
-  const opts = Object.keys(SPECIES).map(sp => `<option value="${sp}">${sp}</option>`).join("");
+  const opts = Object.keys(SPECIES).sort().map(sp => `<option value="${sp}">${sp}</option>`).join("");
   ["shopSpeciesFilter", "collSpeciesFilter", "breedSpecies"].forEach(id => {
     const el = document.getElementById(id);
     const first = el.querySelector("option").outerHTML;
@@ -625,7 +625,7 @@ function openClutch(id) {
   const cards = clutch.eggs.map((s, i) => s.opened
     ? `<div class="card reveal" id="egg-${i}">${snakeSVG(s.species, s.genes)}<div class="card-title">${s.pheno}</div><span class="badge ${s.sex}">${s.sex}</span><div class="price">${moneyFmt(s.value)}</div><div class="actions">${s.decided || `<button class="primary" onclick="keepHatch(${i})">Keep</button><button onclick="sellHatch(${i})">Sell</button>`}</div></div>`
     : `<div class="card" id="egg-${i}"><button class="egg" onclick="revealEgg(${i})">Egg ${i + 1}<br>Open</button></div>`).join("");
-  document.getElementById("modalRoot").innerHTML = `<div class="modal-overlay"><div class="modal wide"><h2>${clutch.species} clutch</h2><p>${clutch.sireName} × ${clutch.damName}. Open the eggs one at a time.</p><div class="grid">${cards}</div><div class="actions"><button onclick="closeModal();renderCollection();">Close</button></div></div></div>`;
+  document.getElementById("modalRoot").innerHTML = `<div class="modal-overlay"><div class="modal wide"><h2>${clutch.species} clutch</h2><p>${clutch.sireName} × ${clutch.damName}. Open eggs individually or all at once.</p><div class="actions" style="margin-bottom:.6rem"><button onclick="openAllEggs()">Open all</button><button class="primary" onclick="keepAll()">Keep all opened</button><button onclick="sellAll()">Sell all opened</button></div><div class="grid">${cards}</div><div class="actions"><button onclick="closeModal();renderCollection();">Close</button></div></div></div>`;
 }
 function revealEgg(i) {
   const clutch = (state.clutches || []).find(c => c.id === window._openClutch);
@@ -647,6 +647,38 @@ function sellHatch(i) {
   if (!clutch || clutch.eggs[i].decided) return;
   state.money += clutch.eggs[i].value;
   clutch.eggs[i].decided = "Sold";
+  if (clutch.eggs.every(e => e.decided)) state.clutches = state.clutches.filter(c => c.id !== clutch.id);
+  updateHeader(); saveGame(false); openClutch(clutch.id);
+}
+
+function openAllEggs() {
+  const clutch = (state.clutches || []).find(c => c.id === window._openClutch);
+  if (!clutch) return;
+  clutch.eggs.forEach(e => { if (!e.opened) e.opened = true; });
+  saveGame(false);
+  openClutch(clutch.id);
+}
+function keepAll() {
+  const clutch = (state.clutches || []).find(c => c.id === window._openClutch);
+  if (!clutch) return;
+  clutch.eggs.forEach(e => {
+    if (e.opened && !e.decided) {
+      state.snakes.push(e);
+      e.decided = "Kept";
+    }
+  });
+  if (clutch.eggs.every(e => e.decided)) state.clutches = state.clutches.filter(c => c.id !== clutch.id);
+  updateHeader(); saveGame(false); openClutch(clutch.id);
+}
+function sellAll() {
+  const clutch = (state.clutches || []).find(c => c.id === window._openClutch);
+  if (!clutch) return;
+  clutch.eggs.forEach(e => {
+    if (e.opened && !e.decided) {
+      state.money += e.value;
+      e.decided = "Sold";
+    }
+  });
   if (clutch.eggs.every(e => e.decided)) state.clutches = state.clutches.filter(c => c.id !== clutch.id);
   updateHeader(); saveGame(false); openClutch(clutch.id);
 }
