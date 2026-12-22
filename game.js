@@ -450,7 +450,7 @@ function generateShopStock() {
 }
 
 function showView(name) {
-  ["home", "shop", "collection", "breed", "genes", "advice", "profile"].forEach(v => {
+  ["home", "shop", "collection", "breed", "genes", "advice", "profile", "finance"].forEach(v => {
     const el = document.getElementById("view-" + v);
     if (el) el.classList.toggle("hidden", v !== name);
   });
