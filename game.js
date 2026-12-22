@@ -146,6 +146,11 @@ function snakeImage(species, genes) {
   const body = SPECIES[species].body;
   let file = "hognose-normal.jpg";
   if (body === "ball") {
+      if (has("enchi")) file = "ball-enchi.jpg";
+      else if (has("banana")) file = "ball-banana.jpg";
+      else if (has("champagne")) file = "ball-champagne.jpg";
+      else if (has("cryptic")) file = "ball-cryptic.jpg";
+
       if (has("mojave")) file = "ball-mojave.jpg";
       else if (has("lesser")) file = "ball-lesser.jpg";
       else if (has("fire")) file = "ball-fire.jpg";
@@ -188,6 +193,7 @@ function snakeImage(species, genes) {
     else file = "ball-normal.jpg";
   } else if (body === "hognose") {
     const western = species === "Western Hognose";
+    if (western && has("shadow")) file = "western-hognose-shadow.jpg";
     if (western && has("albino") && has("axanthic") && (has("anaconda") || has("anaconda-super"))) file = "hognose-yeti.jpg";
     else if (western && ((has("albino") && has("axanthic")) || (t.melanin < 0.12 && t.red < 0.25))) file = "hognose-snow.jpg";
     else if (western && has("albino") && has("hypo")) file = "hognose-coral.jpg";
@@ -232,6 +238,8 @@ function snakeImage(species, genes) {
     else if (species === "Southern Hognose") file = "southern-hognose-normal.jpg";
     else file = "hognose-normal.jpg";
   } else if (body === "corn") {
+      if (has("diffused")) file = "corn-diffused.jpg";
+      else if (has("motley")) file = "corn-motley.jpg";
       if (has("sunkissed")) file = "corn-sunkissed.jpg";
       else if (has("ghost")) file = "corn-ghost.jpg";
     if (has("amel") && has("anery")) file = "corn-snow.jpg";
@@ -282,6 +290,7 @@ function snakeImage(species, genes) {
     else if (has("hypo")) file = "rosy-hypo.jpg";
     else file = t.eye === "pink" ? "rosy-albino.jpg" : "rosy-normal.jpg";
   } else if (body === "boa") {
+      if (has("motley")) file = "boa-motley.jpg";
       if (has("hypo")) file = "boa-hypo.jpg";
     if (has("blood")) file = "boa-blood.jpg";
     else if (has("leopard") || has("leopard-super")) file = "boa-leopard.jpg";
