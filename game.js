@@ -146,6 +146,10 @@ function snakeImage(species, genes) {
   const body = SPECIES[species].body;
   let file = "hognose-normal.jpg";
   if (body === "ball") {
+      if (has("mojave")) file = "ball-mojave.jpg";
+      else if (has("lesser")) file = "ball-lesser.jpg";
+      else if (has("fire")) file = "ball-fire.jpg";
+
     if (has("mojave") || has("mojave-super")) file = "ball-mojave.jpg";
     else if (has("fire")) file = "ball-fire.jpg";
     else if (has("enchi")) file = "ball-enchi.jpg";
@@ -228,6 +232,8 @@ function snakeImage(species, genes) {
     else if (species === "Southern Hognose") file = "southern-hognose-normal.jpg";
     else file = "hognose-normal.jpg";
   } else if (body === "corn") {
+      if (has("sunkissed")) file = "corn-sunkissed.jpg";
+      else if (has("ghost")) file = "corn-ghost.jpg";
     if (has("amel") && has("anery")) file = "corn-snow.jpg";
     else if (has("lava")) file = "corn-lava.jpg";
     else if (has("caramel")) file = "corn-caramel.jpg";
@@ -276,6 +282,7 @@ function snakeImage(species, genes) {
     else if (has("hypo")) file = "rosy-hypo.jpg";
     else file = t.eye === "pink" ? "rosy-albino.jpg" : "rosy-normal.jpg";
   } else if (body === "boa") {
+      if (has("hypo")) file = "boa-hypo.jpg";
     if (has("blood")) file = "boa-blood.jpg";
     else if (has("leopard") || has("leopard-super")) file = "boa-leopard.jpg";
     else if (has("hypo")) file = "boa-hypo.jpg";
