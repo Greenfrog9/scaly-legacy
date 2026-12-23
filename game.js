@@ -463,6 +463,7 @@ function showView(name) {
   });
   if (name === "shop") renderShop();
   if (name === "finance") renderFinance();
+  if (name === "profile") renderAchievements();
   if (name === "collection") { renderCollection(); fillBreed(); }
   if (name === "genes") renderGeneIndex();
 }
@@ -481,7 +482,7 @@ function cardHTML(s, mode) {
     <div class="gene-tag">${geneSummary(s)}</div>
     ${warn}
     <div class="price">${moneyFmt(mode === "shop" ? s.price : s.value)}</div>
-    <div class="actions">
+    <div class="actions">${mode !== "shop" ? `<button onclick="showLineage(${s.id})">Lineage</button>` : ""}
       ${mode === "shop"
         ? `<button class="primary" onclick="buySnake(${s.id})">Buy</button><button onclick="showDetail(${s.id},'shop')">View</button>`
         : `<button onclick="showDetail(${s.id},'collection')">Details</button><button class="danger" onclick="sellSnake(${s.id})">Sell</button>`}
@@ -618,10 +619,27 @@ function updateBreedPreview() {
     `<div class="${rel.level === "none" ? "kin-ok" : "kin-warn"}"><strong>${rel.title}</strong><br>${rel.detail}</div>` +
     (bits.join("<br>") || "Both parents are wild-type for modeled genes.");
   document.getElementById("outcomeTable").innerHTML = `<table><tr><th>Phenotype</th><th>Chance</th><th></th></tr>${rows}</table>`;
+  // Sample offspring previews
+  const samples = Object.entries(outcomes).sort((a,b)=>b[1]-a[1]).slice(0,4);
+  let sampleHTML = '<div class="grid" style="margin-top:.6rem">';
+  samples.forEach(([ph, p]) => {
+    // Generate a representative gene set for this phenotype (simplified)
+    const sampleGenes = emptyGenes(male.species);
+    // crude: just show parent average look for now
+    sampleHTML += `<div class="card"><div class="visual-box">${snakeSVG(male.species, male.genes)}</div><div class="card-title">${ph}</div><div class="fine">${(p*100).toFixed(0)}%</div></div>`;
+  });
+  sampleHTML += '</div>';
+  if (!document.getElementById("offspringSamples")) {
+    const div = document.createElement("div");
+    div.id = "offspringSamples";
+    box.appendChild(div);
+  }
+  document.getElementById("offspringSamples").innerHTML = sampleHTML;
   document.getElementById("malePreview").innerHTML = snakeSVG(male.species, male.genes);
   document.getElementById("femalePreview").innerHTML = snakeSVG(female.species, female.genes);
 }
 function doBreed() {
+  checkAchievements(); {
   const male = state.snakes.find(s => s.id === +document.getElementById("breedMale").value);
   const female = state.snakes.find(s => s.id === +document.getElementById("breedFemale").value);
   if (!male || !female) return;
@@ -718,7 +736,47 @@ function renderFinance() {
     <p class="fine">Upkeep is deducted automatically when you advance the season. Selling snakes before Next Season lowers the cost.</p>
   `;
 }
+
+function showLineage(id) {
+  const s = state.snakes.find(x => x.id === id);
+  if (!s) return;
+  const parents = [];
+  if (s.sireId) {
+    const dad = state.snakes.find(x => x.id === s.sireId);
+    parents.push(dad ? `#${dad.id} ${dad.pheno} (sire)` : "Sire (sold or removed)");
+  }
+  if (s.damId) {
+    const mom = state.snakes.find(x => x.id === s.damId);
+    parents.push(mom ? `#${mom.id} ${mom.pheno} (dam)` : "Dam (sold or removed)");
+  }
+  const text = parents.length ? parents.join("<br>") : "No recorded parents (founder or shop animal).";
+  document.getElementById("modalRoot").innerHTML = `<div class="modal-overlay"><div class="modal"><h2>Lineage — #${s.id} ${s.pheno}</h2><p>${text}</p><div class="actions"><button onclick="closeModal()">Close</button></div></div></div>`;
+}
+
+const ACHIEVEMENTS = [
+  { id: "firstClutch", name: "First Clutch", desc: "Hatch your first eggs", check: () => state.snakes.some(s => s.source === "hatch") },
+  { id: "fiveSpecies", name: "Collector", desc: "Own 5 different species", check: () => new Set(state.snakes.map(s => s.species)).size >= 5 },
+  { id: "rich", name: "Well Funded", desc: "Reach $10,000", check: () => state.money >= 10000 },
+  { id: "mature", name: "Long Term", desc: "Have a Mature snake", check: () => state.snakes.some(s => s.age >= 6) },
+  { id: "outcross", name: "Clean Lines", desc: "Produce 10 outcross hatches", check: () => state.snakes.filter(s => s.source === "hatch" && (!s.inbredLevel || s.inbredLevel === "none")).length >= 10 }
+];
+function checkAchievements() {
+  state.achievements = state.achievements || [];
+  ACHIEVEMENTS.forEach(a => {
+    if (!state.achievements.includes(a.id) && a.check()) state.achievements.push(a.id);
+  });
+}
+function renderAchievements() {
+  checkAchievements();
+  const list = ACHIEVEMENTS.map(a => {
+    const got = (state.achievements || []).includes(a.id);
+    return `<div class="advice-box" style="opacity:${got?1:.5}"><strong>${a.name}</strong> ${got?"✓":""}<br><span class="fine">${a.desc}</span></div>`;
+  }).join("");
+  const el = document.getElementById("achievementList");
+  if (el) el.innerHTML = list;
+}
 function advanceSeason() {
+  checkAchievements(); {
   state.season++;
   state.snakes.forEach(s => s.age++);
   const upkeep = state.snakes.length * 8;
