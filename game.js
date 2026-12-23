@@ -642,7 +642,7 @@ function updateBreedPreview() {
   document.getElementById("femalePreview").innerHTML = snakeSVG(female.species, female.genes);
 }
 function doBreed() {
-  checkAchievements(); {
+  checkAchievements();
   const male = state.snakes.find(s => s.id === +document.getElementById("breedMale").value);
   const female = state.snakes.find(s => s.id === +document.getElementById("breedFemale").value);
   if (!male || !female) return;
@@ -779,7 +779,7 @@ function renderAchievements() {
   if (el) el.innerHTML = list;
 }
 function advanceSeason() {
-  checkAchievements(); {
+  checkAchievements();
   state.season++;
   state.snakes.forEach(s => s.age++);
   const upkeep = state.snakes.length * 8;
