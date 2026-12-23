@@ -574,7 +574,7 @@ function showDetail(id, from) {
     <div class="modal"><button class="close" onclick="closeModal()">×</button>
       <h2>${s.name || s.pheno}</h2>
       <p><span class="badge">${s.species}</span> <span class="badge ${s.sex}">${s.sex}</span></p>
-      ${from !== "shop" ? `<div class="actions"><input id="renameInput" value="${(s.name||"").replace(/"/g,""")}" style="background:#10161c;color:var(--text);border:1px solid var(--border);border-radius:5px;padding:.3rem"><button onclick="renameSnake(${s.id})">Rename</button></div>` : ""}
+      ${from !== "shop" ? `<div class="actions"><input id="renameInput" value="${s.name || ""}" style="background:#10161c;color:var(--text);border:1px solid var(--border);border-radius:5px;padding:.3rem"><button onclick="renameSnake(${s.id})">Rename</button></div>` : ""}
       <div class="visual-box tall">${snakeSVG(s.species, s.genes)}</div>
       <p class="fine">Generated reference from this animal's genes. Not a photo of a specific snake.</p>
       <h3>Genetics</h3><p class="gene-tag">${geneSummary(s)}</p>
