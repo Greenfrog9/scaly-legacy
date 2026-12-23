@@ -480,7 +480,7 @@ function cardHTML(s, mode) {
   const warn = (s.problems || []).length ? `<div class="warn">${s.problems[0]}</div>` : "";
   return `<div class="card">
     <div class="visual-box">${snakeSVG(s.species, s.genes)}</div>
-    <div class="card-title">${s.pheno}</div>
+    <div class="card-title">${s.name || s.pheno}</div><div class="fine">${s.name ? s.pheno : ""}</div>
     <div><span class="badge">${s.species}</span><span class="badge ${s.sex}">${s.sex}</span><span class="badge">${lifeStage(s.age)}</span>${badge}</div>
     <div class="gene-tag">${geneSummary(s)}</div>
     ${warn}
@@ -572,8 +572,9 @@ function showDetail(id, from) {
   const probs = (s.problems || []).map(p => `<p class="warn">${p}</p>`).join("");
   document.getElementById("modalRoot").innerHTML = `<div class="modal-overlay" onclick="if(event.target===this)closeModal()">
     <div class="modal"><button class="close" onclick="closeModal()">×</button>
-      <h2>${s.pheno}</h2>
+      <h2>${s.name || s.pheno}</h2>
       <p><span class="badge">${s.species}</span> <span class="badge ${s.sex}">${s.sex}</span></p>
+      ${from !== "shop" ? `<div class="actions"><input id="renameInput" value="${(s.name||"").replace(/"/g,""")}" style="background:#10161c;color:var(--text);border:1px solid var(--border);border-radius:5px;padding:.3rem"><button onclick="renameSnake(${s.id})">Rename</button></div>` : ""}
       <div class="visual-box tall">${snakeSVG(s.species, s.genes)}</div>
       <p class="fine">Generated reference from this animal's genes. Not a photo of a specific snake.</p>
       <h3>Genetics</h3><p class="gene-tag">${geneSummary(s)}</p>
@@ -668,7 +669,7 @@ function openClutch(id) {
   if (!clutch || clutch.ready > state.season) { closeModal(); renderCollection(); return; }
   window._openClutch = clutch.id;
   const cards = clutch.eggs.map((s, i) => s.opened
-    ? `<div class="card reveal" id="egg-${i}">${snakeSVG(s.species, s.genes)}<div class="card-title">${s.pheno}</div><span class="badge ${s.sex}">${s.sex}</span><div class="price">${moneyFmt(s.value)}</div><div class="actions">${s.decided || `<button class="primary" onclick="keepHatch(${i})">Keep</button><button onclick="sellHatch(${i})">Sell</button>`}</div></div>`
+    ? `<div class="card reveal" id="egg-${i}">${snakeSVG(s.species, s.genes)}<div class="card-title">${s.name || s.pheno}</div><div class="fine">${s.name ? s.pheno : ""}</div><span class="badge ${s.sex}">${s.sex}</span><div class="price">${moneyFmt(s.value)}</div><div class="actions">${s.decided || `<button class="primary" onclick="keepHatch(${i})">Keep</button><button onclick="sellHatch(${i})">Sell</button>`}</div></div>`
     : `<div class="card" id="egg-${i}"><button class="egg" onclick="revealEgg(${i})">Egg ${i + 1}<br>Open</button></div>`).join("");
   document.getElementById("modalRoot").innerHTML = `<div class="modal-overlay"><div class="modal wide"><h2>${clutch.species} clutch</h2><p>${clutch.sireName} × ${clutch.damName}. Open eggs individually or all at once.</p><div class="actions" style="margin-bottom:.6rem"><button onclick="openAllEggs()">Open all</button><button onclick="keepAll()">Keep all opened</button><button onclick="sellAll()">Sell all opened</button></div><div class="grid">${cards}</div><div class="actions"><button onclick="closeModal();renderCollection();">Close</button></div></div></div>`;
 }
@@ -777,6 +778,18 @@ function renderAchievements() {
   }).join("");
   const el = document.getElementById("achievementList");
   if (el) el.innerHTML = list;
+}
+
+function renameSnake(id) {
+  const s = state.snakes.find(x => x.id === id);
+  if (!s) return;
+  const input = document.getElementById("renameInput");
+  const name = (input && input.value.trim()) || s.pheno;
+  s.name = name.slice(0, 40);
+  saveGame(false);
+  closeModal();
+  renderCollection();
+  toast("Renamed to " + s.name);
 }
 function advanceSeason() {
   checkAchievements();
