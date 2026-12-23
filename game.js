@@ -461,6 +461,9 @@ function showView(name) {
     const el = document.getElementById("view-" + v);
     if (el) el.classList.toggle("hidden", v !== name);
   });
+  document.querySelectorAll("nav button[data-view]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.view === name);
+  });
   if (name === "shop") renderShop();
   if (name === "finance") renderFinance();
   if (name === "profile") renderAchievements();
