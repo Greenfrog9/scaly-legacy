@@ -593,8 +593,8 @@ function fillBreed() {
   const femaleSel = document.getElementById("breedFemale");
   maleSel.innerHTML = ""; femaleSel.innerHTML = "";
   if (!sp) { document.getElementById("breedPreview").style.display = "none"; return; }
-  state.snakes.filter(s => s.species === sp && s.sex === "male").forEach(s => maleSel.insertAdjacentHTML("beforeend", `<option value="${s.id}">#${s.id} ${s.pheno}</option>`));
-  state.snakes.filter(s => s.species === sp && s.sex === "female").forEach(s => femaleSel.insertAdjacentHTML("beforeend", `<option value="${s.id}">#${s.id} ${s.pheno}</option>`));
+  state.snakes.filter(s => s.species === sp && s.sex === "male").forEach(s => maleSel.insertAdjacentHTML("beforeend", `<option value="${s.id}">${s.name || s.pheno}</option>`));
+  state.snakes.filter(s => s.species === sp && s.sex === "female").forEach(s => femaleSel.insertAdjacentHTML("beforeend", `<option value="${s.id}">${s.name || s.pheno}</option>`));
   if (!maleSel.options.length) maleSel.innerHTML = "<option value=''>No males</option>";
   if (!femaleSel.options.length) femaleSel.innerHTML = "<option value=''>No females</option>";
   updateBreedPreview();
