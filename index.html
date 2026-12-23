@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Scaly Legacy — Pet Snake Breeder (v0.26)</title>
+  <title>Scaly Legacy — Pet Snake Breeder (v0.27)</title>
   <style>
     :root { --bg:#0f1419; --panel:#1a2332; --panel2:#243044; --accent:#3dd68c; --accent2:#f0b429; --danger:#f07178; --text:#e6edf3; --muted:#8b9cb3; --border:#2d3a4f; }
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -14,6 +14,8 @@
     .stats,.nav { display:flex; gap:.45rem; flex-wrap:wrap; align-items:center; }
     button { background:var(--panel2); color:var(--text); border:1px solid var(--border); padding:.45rem .8rem; border-radius:6px; cursor:pointer; }
     button.primary { background:var(--accent); color:#0f1419; font-weight:600; }
+    button.active { background: var(--accent); color: #0f1419; font-weight: 600; }
+
     button.danger { background:transparent; color:var(--danger); border-color:var(--danger); }
     main { max-width:1100px; margin:0 auto; padding:1.1rem; }
     .panel,.modal { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:1rem 1.1rem; margin-bottom:1rem; }
@@ -77,7 +79,7 @@
 </head>
 <body>
   <header>
-    <div class="logo">Scaly <span>Legacy</span> v0.26</div><button id="collapseHeader" onclick="document.querySelector('header').classList.toggle('collapsed')">Compact</button>
+    <div class="logo">Scaly <span>Legacy</span> v0.27</div><button id="collapseHeader" onclick="document.querySelector('header').classList.toggle('collapsed')">Compact</button>
     <div class="stats"><button onclick="openFeedback()">Feedback</button>
       <div>💰 <strong id="money">$0</strong></div>
       <div>🐍 <strong id="snakeCount">0</strong></div>
@@ -85,11 +87,11 @@
       <div id="saveStatus">Not saved</div>
     </div>
     <nav>
-      <button onclick="showView('collection')">Collection</button>
-      <button onclick="showView('shop')">Shop</button>
-      <button onclick="showView('genes')">Gene guide</button>
-      <button onclick="showView('profile')">Profile</button>
-      <button onclick="showView('finance')">Finance</button>
+      <button data-view="collection" onclick="showView('collection')">Collection</button>
+      <button data-view="shop" onclick="showView('shop')">Shop</button>
+      <button data-view="genes" onclick="showView('genes')">Gene guide</button>
+      <button data-view="profile" onclick="showView('profile')">Profile</button>
+      <button data-view="finance" onclick="showView('finance')">Finance</button>
       <button class="primary" onclick="advanceSeason()">Next Season</button>
     </nav>
   </header>
