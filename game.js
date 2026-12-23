@@ -828,7 +828,7 @@ function loadGame() {
   } catch (err) { return false; }
 }
 function newGame() {
-  if (!confirm("Start a new game? This deletes the v4 save in this browser.")) return;
+  if (!confirm("Start a new game? This deletes the current save in this browser.")) return;
   localStorage.removeItem(SAVE_KEY);
   state = { money: STARTING_CASH, season: 1, nextId: 1, snakes: [], shop: [], clutches: [] };
   generateShopStock();
